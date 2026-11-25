@@ -1606,6 +1606,7 @@ public class TimeSeriesIT extends AbstractEsqlIntegTestCase {
 
     /** (... or ...) * scalar must pin UnionAll layout before the composed Eval (#158164). */
     public void testPromqlOrUnderArithmetic() {
+        assumeTrue("PromQL label container functions are required", EsqlCapabilities.Cap.PROMQL_TIMESERIES_METADATA_FUNCTIONS.isEnabled());
         String index = "promql-or-under-arithmetic";
         createOptionalLabelMetricsIndex(index);
         indexPromqlSample(index, "cluster", "prod", "host", "a", "tx", 10.0);
@@ -1616,6 +1617,7 @@ public class TimeSeriesIT extends AbstractEsqlIntegTestCase {
 
     /** (agg or agg) under arithmetic / join must keep a pin-safe UnionAll layout. */
     public void testPromqlOrUnderArithmeticJoin() {
+        assumeTrue("PromQL label container functions are required", EsqlCapabilities.Cap.PROMQL_TIMESERIES_METADATA_FUNCTIONS.isEnabled());
         String index = "promql-or-under-arithmetic-join";
         createOptionalLabelMetricsIndex(index);
         indexPromqlSample(index, "cluster", "prod", "host", "a", "tx", 10.0);
@@ -1644,6 +1646,7 @@ public class TimeSeriesIT extends AbstractEsqlIntegTestCase {
      * no left series matches on the listed labels, as in Prometheus.
      */
     public void testPromqlOrWithMatching() {
+        assumeTrue("PromQL label container functions are required", EsqlCapabilities.Cap.PROMQL_TIMESERIES_METADATA_FUNCTIONS.isEnabled());
         String index = "promql-or-with-matching";
         createOptionalLabelMetricsIndex(index);
         indexPromqlSample(index, "cluster", "prod", "host", "a", "region", "east", "tx", 1.0);
@@ -1694,6 +1697,7 @@ public class TimeSeriesIT extends AbstractEsqlIntegTestCase {
 
     /** unless with empty right keeps left. */
     public void testPromqlUnlessEmptyRightKeepsLeft() {
+        assumeTrue("PromQL label container functions are required", EsqlCapabilities.Cap.PROMQL_TIMESERIES_METADATA_FUNCTIONS.isEnabled());
         String index = "promql-unless-empty-right-keeps-left";
         createOptionalLabelMetricsIndex(index);
         indexPromqlSample(index, "cluster", "prod", "host", "a", "__name__", "rx", "rx", 60.0);
@@ -1711,6 +1715,7 @@ public class TimeSeriesIT extends AbstractEsqlIntegTestCase {
 
     /** or ignores __name__: name-keeping left preferred over name-dropping right of the same labels. */
     public void testPromqlOrNameKeepingVsNameDroppingRest() {
+        assumeTrue("PromQL label container functions are required", EsqlCapabilities.Cap.PROMQL_TIMESERIES_METADATA_FUNCTIONS.isEnabled());
         String index = "promql-or-name-keeping-vs-name-dropping-rest";
         createOptionalLabelMetricsIndex(index);
         indexPromqlSample(index, "cluster", "prod", "host", "a", "__name__", "tx", "tx", 10.0);
@@ -1748,6 +1753,7 @@ public class TimeSeriesIT extends AbstractEsqlIntegTestCase {
 
     /** unless between operands whose series never share a group keeps the left operand whole, as in Prometheus. */
     public void testPromqlUnlessAcrossLabelSets() {
+        assumeTrue("PromQL label container functions are required", EsqlCapabilities.Cap.PROMQL_TIMESERIES_METADATA_FUNCTIONS.isEnabled());
         String index = "promql-unless-across-label-sets";
         createOptionalLabelMetricsIndex(index);
         indexPromqlSample(index, "cluster", "prod", "host", "a", "region", "east", "tx", 1.0);
@@ -1771,6 +1777,7 @@ public class TimeSeriesIT extends AbstractEsqlIntegTestCase {
      * as in Prometheus, rather than a count of 0 or a sum of nothing.
      */
     public void testPromqlAggregationOverUnlessDropsRemovedGroups() {
+        assumeTrue("PromQL label container functions are required", EsqlCapabilities.Cap.PROMQL_TIMESERIES_METADATA_FUNCTIONS.isEnabled());
         String index = "promql-aggregation-over-unless";
         createOptionalLabelMetricsIndex(index);
         indexPromqlSample(index, "cluster", "prod", "host", "a", "region", "east", "tx", 1.0);
@@ -1792,6 +1799,7 @@ public class TimeSeriesIT extends AbstractEsqlIntegTestCase {
 
     /** Arithmetic mask with and executes on the typed path. */
     public void testPromqlAndWithArithmeticMask() {
+        assumeTrue("PromQL label container functions are required", EsqlCapabilities.Cap.PROMQL_TIMESERIES_METADATA_FUNCTIONS.isEnabled());
         String index = "promql-and-with-arithmetic-mask";
         createOptionalLabelMetricsIndex(index);
         indexPromqlSample(index, "cluster", "prod", "host", "a", "tx", 10.0);
@@ -1806,6 +1814,7 @@ public class TimeSeriesIT extends AbstractEsqlIntegTestCase {
 
     /** Empty left of or must not shadow the raw right limb. */
     public void testPromqlOrAfterEmptyIgnoringArithKeepsRawRightLabels() {
+        assumeTrue("PromQL label container functions are required", EsqlCapabilities.Cap.PROMQL_TIMESERIES_METADATA_FUNCTIONS.isEnabled());
         String index = "promql-or-after-empty-ignoring-arith-keeps-raw-right-labels";
         createOptionalLabelMetricsIndex(index);
         indexPromqlSample(index, "cluster", "prod", "host", "a", "__name__", "rx", "rx", 60.0);
@@ -1909,6 +1918,7 @@ public class TimeSeriesIT extends AbstractEsqlIntegTestCase {
      * the labels a by() or an on() reads are compared one by one, not merged first. bool yields 1 or 0 to aggregate.
      */
     public void testPromqlComparisonFiltersEachSeriesUnderGroupingAndMatching() {
+        assumeTrue("PromQL label container functions are required", EsqlCapabilities.Cap.PROMQL_TIMESERIES_METADATA_FUNCTIONS.isEnabled());
         String index = "promql-comparison-filters-each-series-under-grouping-and-matching";
         createOptionalLabelMetricsIndex(index);
         indexPromqlSample(index, "cluster", "prod", "host", "a", "region", "east", "tx", 1.0);
