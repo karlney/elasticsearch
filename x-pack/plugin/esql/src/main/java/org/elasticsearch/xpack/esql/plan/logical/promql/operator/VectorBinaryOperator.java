@@ -359,19 +359,19 @@ public abstract sealed class VectorBinaryOperator extends BinaryPlan implements 
      * it broadcasts to on the step; a vector reading no source beside a vector with labels, which it matches on its labels;
      * operands disagreeing on {@code offset}, as one aggregate has one evaluation time, or in an instant query on the window
      * they read, as it has one bucket; an operand aggregated across series beside a raw one, or nested aggregations, which
-     * no single aggregate computes; a {@code topk}-like reduction, which ranks after its own aggregate; a filter comparison
-     * of two vectors, which pairs them like any match; and operands reading different metrics stored as separate series,
-     * which never share a series. Without the label container functions the verifier rejects most of these and the others
-     * fold.
+     * no single aggregate computes; a {@code topk}-like reduction, which ranks after its own aggregate; a filter comparison,
+     * of the two vectors or within one of them, which drops series after its own aggregate; and operands reading different
+     * metrics stored as separate series, which never share a series. Without the label container functions the verifier
+     * rejects most of these and the others fold.
      * <p>
-     * Other operands keep sharing an aggregate: there a {@code scalar()} of a vector without an element at a step is {@code
-     * NaN} as long as the other operand has samples, while a join drops the step.
+     * Other operands keep sharing an aggregate: there a {@code scalar()} of a vector without an element at a step is
+     * {@code NaN} as long as the other operand has samples, while a join drops the step.
      */
     private boolean requiresIndependentPipelines(TranslationContext context) {
         if (broadcasts(left(), right()) || broadcasts(right(), left())) {
             return true;
         }
-        if (this instanceof VectorBinaryComparison comparison && comparison.filterMode()) {
+        if (anyMatch(p -> p instanceof VectorBinaryComparison comparison && comparison.filterMode())) {
             return true;
         }
         // Different metrics stored as separate series never share a series, so no shared per-series aggregate pairs them.
